@@ -1,6 +1,6 @@
 import onnx
 from onnx import helper
-from onnx import AttributeProto, TensorProto, GraphProto
+from onnx import TensorProto
 
 
 # The protobuf definition can be found here:
@@ -9,9 +9,9 @@ from onnx import AttributeProto, TensorProto, GraphProto
 
 # Create one input (ValueInfoProto)
 X = helper.make_tensor_value_info('X', TensorProto.FLOAT, [3, 2])
-pads = helper.make_tensor_value_info('pads', TensorProto.FLOAT, [1, 4])
+pads = helper.make_tensor_value_info('pads', TensorProto.INT64, [4])
 
-value = helper.make_tensor_value_info('value', AttributeProto.FLOAT, [1])
+value = helper.make_tensor_value_info('value', TensorProto.FLOAT, [])
 
 
 # Create one output (ValueInfoProto)
@@ -34,8 +34,10 @@ graph_def = helper.make_graph(
 )
 
 # Create the model (ModelProto)
-model_def = helper.make_model(graph_def, producer_name='onnx-example')
+model_def = helper.make_model(
+    graph_def, producer_name='onnx-example', opset_imports=[helper.make_opsetid('', 11)]
+)
 
 print('The model is:\n{}'.format(model_def))
-onnx.checker.check_model(model_def)
+onnx.checker.check_model(model_def, full_check=True)
 print('The model is checked!')
