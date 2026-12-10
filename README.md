@@ -16,3 +16,5 @@ mkdir -p model
 ```
 
 For graph editing, read the [utility class](tools/tool.py) alongside its [usage examples](test_tool.py). The [original reading list](https://github.com/BBuf/onnx_learn/blob/b90c1e4ed59120242015dc3cac9a15b13892fb53/README.md) covers ONNX graph inspection, simplification and PyTorch tracing. This is a historical learning archive.
+
+The [Zhihu reading guide](docs/zhihu-reading.md) pairs these examples with tutorials on PyTorch export, ONNX graph surgery and tracing a numerical mismatch to a single operator.
