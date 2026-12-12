@@ -38,6 +38,7 @@ model_def = helper.make_model(
     graph_def, producer_name='onnx-example', opset_imports=[helper.make_opsetid('', 11)]
 )
 
-print('The model is:\n{}'.format(model_def))
-onnx.checker.check_model(model_def, full_check=True)
-print('The model is checked!')
+if __name__ == '__main__':
+    print('The model is:\n{}'.format(model_def))
+    onnx.checker.check_model(model_def, full_check=True)
+    print('The model is checked!')
