@@ -20,14 +20,9 @@ class Tool(object):
     
     # 获取onnx模型的输入，返回一个列表
     def get_input_names(self):
-        set_input = set()
-        set_initializer = set()
-        for ipt in self.model.graph.input:
-            set_input.add(ipt.name)
-        for x in model.graph.initializer:
-            set_initializer.add(x.name)
-        return list(set_input - set_initializer)
-    
+        initializers = {x.name for x in self.model.graph.initializer}
+        return [x.name for x in self.model.graph.input if x.name not in initializers]
+
     # 为onnx模型增加batch维度
     def set_model_input_batch(self, index=0, name=None, batch_size=4):
         model_input = None
